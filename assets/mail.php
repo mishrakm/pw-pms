@@ -69,25 +69,26 @@ $errors = [];
 
 // Validate required fields
 
-if (empty($name) || strlen($name) < 2) {
-    $errors[] = 'Name must be at least 2 characters long';
-}
+$fieldErrors = [];
 
+if (empty($name) || strlen($name) < 2) {
+    $fieldErrors['name'] = 'Enter your name.';
+}
 
 if (empty($email) || !validate_email($email)) {
-    $errors[] = 'Please provide a valid email address';
+    $fieldErrors['email'] = 'Enter email in the format: example@domain.com';
 }
 
-
-if (empty($phone) || strlen($phone) < 7) {
-    $errors[] = 'Please provide a valid phone number';
+if (!preg_match('/^\d{10}$/', $phone)) {
+    $fieldErrors['phone'] = 'Enter a 10-digit phone number without spaces or special characters';
 }
 
 $expected_captcha = $_SESSION['contact_captcha_answer'] ?? null;
 if ($expected_captcha === null || $captcha === '' || !ctype_digit($captcha) || (int)$captcha !== (int)$expected_captcha) {
-    $errors[] = 'Please answer the security question correctly';
+    $fieldErrors['captcha'] = 'Answer the security question.';
 }
 
+$errors = array_values($fieldErrors);
 
 // Return validation errors
 
@@ -96,7 +97,8 @@ if (!empty($errors)) {
     echo json_encode([
         'success' => false,
         'message' => 'Validation failed',
-        'errors' => $errors
+        'errors' => $errors,
+        'fields' => $fieldErrors
     ]);
     exit;
 }

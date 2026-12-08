@@ -11,7 +11,7 @@ include 'header.php';
     <div class="team-grid">
       <div class="t-card reveal d1">
         <div class="t-avatar"><img src="team_gaurav.png" alt="Portrait of Gaurav Chhabra, Designated Partner"></div>
-        <div class="t-name">Gaurav Chhabra</div>
+        <h3 class="t-name">Gaurav Chhabra</h3>
         <div class="t-role">Designated Partner</div>
         <div class="t-exp">20+ Years</div>
         <div class="t-divider"></div>
@@ -29,7 +29,7 @@ include 'header.php';
 
       <div class="t-card reveal d2">
         <div class="t-avatar"><img src="team_parmeet.png" alt="Portrait of Parmeet Singh Chadha, Designated Partner"></div>
-        <div class="t-name">Parmeet Singh Chadha</div>
+        <h3 class="t-name">Parmeet Singh Chadha</h3>
         <div class="t-role">Designated Partner</div>
         <div class="t-exp">25+ Years</div>
         <div class="t-divider"></div>
@@ -47,7 +47,7 @@ include 'header.php';
 
       <div class="t-card reveal d3">
         <div class="t-avatar"><img src="team_pavit.png" alt="Portrait of Pavit Singh, Strategy and Relations"></div>
-        <div class="t-name">Pavit Singh</div>
+        <h3 class="t-name">Pavit Singh</h3>
         <div class="t-role">Strategy & Relations</div>
         <div class="t-exp">CFA All 3 Levels</div>
         <div class="t-divider"></div>

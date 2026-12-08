@@ -24,17 +24,31 @@ include 'header.php';
 
       <h2 class="s-title">Get in touch</h2>
       <p class="s-body">Leave your details and we will reach out to schedule a conversation.</p>
+      <p id="contact-required-note">An asterisk (*) indicates a required field.</p>
 
-      <form action="assets/mail.php" method="POST" id="contact-form" class="contact-form" style="margin-top:18px;">
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
-          <label class="sr-only" for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Name" required style="padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:var(--panel);color:var(--white);" />
-          <label class="sr-only" for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="Email" required style="padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:var(--panel);color:var(--white);" />
-          <label class="sr-only" for="phone">Phone number</label>
-          <input type="text" id="phone" name="phone" placeholder="Phone" style="padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:var(--panel);color:var(--white);" />
-          <label class="sr-only" for="captcha">Security question</label>
-          <input type="number" id="captcha" name="captcha" placeholder="What is <?php echo $captcha_left; ?> + <?php echo $captcha_right; ?>?" required inputmode="numeric" autocomplete="off" style="padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:var(--panel);color:var(--white);" />
+      <form action="assets/mail.php" method="POST" id="contact-form" class="contact-form" novalidate style="margin-top:18px;">
+        <div id="contact-errors" role="alert" aria-live="assertive"></div>
+        <div class="contact-grid">
+          <div class="contact-field">
+            <label for="name">Name <abbr title="required">*</abbr></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error" />
+            <p id="name-error" class="field-error"></p>
+          </div>
+          <div class="contact-field">
+            <label for="email">Email <abbr title="required">*</abbr></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" placeholder="example@domain.com" />
+            <p id="email-error" class="field-error"></p>
+          </div>
+          <div class="contact-field">
+            <label for="phone">Phone <abbr title="required">*</abbr></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" required aria-required="true" aria-describedby="phone-error" placeholder="10-digit number" />
+            <p id="phone-error" class="field-error"></p>
+          </div>
+          <div class="contact-field">
+            <label for="captcha">What is <?php echo $captcha_left; ?> + <?php echo $captcha_right; ?>? <abbr title="required">*</abbr></label>
+            <input type="number" id="captcha" name="captcha" required aria-required="true" aria-describedby="captcha-error" inputmode="numeric" autocomplete="off" />
+            <p id="captcha-error" class="field-error"></p>
+          </div>
         </div>
         <div style="margin-top:16px;">
           <button type="submit" class="btn-gold">SEND MESSAGE</button>

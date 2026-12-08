@@ -61,23 +61,23 @@ try {
 
         <div class="who-pillars reveal d3">
           <div class="pillar">
-            <span class="pillar-icon">📐</span>
-            <div class="pillar-title">Evidence-Based</div>
+            <span class="pillar-icon" aria-hidden="true">📐</span>
+            <h3 class="pillar-title">Evidence-Based</h3>
             <div class="pillar-body">Every strategy is derived from quantitative research and validated through rigorous historical testing.</div>
           </div>
           <div class="pillar">
-            <span class="pillar-icon">🛡️</span>
-            <div class="pillar-title">Capital Preservation</div>
+            <span class="pillar-icon" aria-hidden="true">🛡️</span>
+            <h3 class="pillar-title">Capital Preservation</h3>
             <div class="pillar-body">Regime detection and tactical hedges activate before drawdowns compound into wealth destruction.</div>
           </div>
           <div class="pillar">
-            <span class="pillar-icon">🔁</span>
-            <div class="pillar-title">Consistent Process</div>
+            <span class="pillar-icon" aria-hidden="true">🔁</span>
+            <h3 class="pillar-title">Consistent Process</h3>
             <div class="pillar-body">Rules remove bias. Codified decisions can be measured, improved, and replicated across market cycles.</div>
           </div>
           <div class="pillar">
-            <span class="pillar-icon">🔭</span>
-            <div class="pillar-title">Long-Horizon Compounding</div>
+            <span class="pillar-icon" aria-hidden="true">🔭</span>
+            <h3 class="pillar-title">Long-Horizon Compounding</h3>
             <div class="pillar-body">Protecting the compounding curve matters more than chasing short-term alpha. We minimise deep drawdowns.</div>
           </div>
         </div>

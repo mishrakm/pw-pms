@@ -62,9 +62,9 @@ try {
               </div>
 
               <div>
-                <h3 style="margin:0 0 6px 0;font-size:19px;color:var(--white);">
+                <h2 style="margin:0 0 6px 0;font-size:19px;font-weight:600;color:var(--white);">
                   <?= htmlspecialchars((string)($download['title'] ?? ''), ENT_QUOTES) ?>
-                </h3>
+                </h2>
                 <?php if (!empty($download['description'])): ?>
                   <p style="margin:0 0 8px 0;color:var(--ash);font-size:14px;line-height:1.55;">
                     <?= htmlspecialchars((string)$download['description'], ENT_QUOTES) ?>
@@ -82,7 +82,16 @@ try {
               </div>
 
               <div>
-                <a href="download_file.php?id=<?= (int)$download['id'] ?>" class="btn-gold" aria-label="Download <?= htmlspecialchars((string)($download['title'] ?? 'document'), ENT_QUOTES) ?>" style="padding:10px 18px;font-size:13px;white-space:nowrap;">Download</a>
+                <?php
+                  $downloadTitle = (string)($download['title'] ?? 'document');
+                  $downloadType = (string)($meta['label'] ?? 'FILE');
+                  $downloadSize = '';
+                  if (!empty($download['file_size'])) {
+                    $downloadSize = number_format(((float)$download['file_size']) / 1024, 2) . ' KB';
+                  }
+                  $downloadLabel = 'Download ' . $downloadTitle . ', ' . $downloadType . ($downloadSize !== '' ? ', ' . $downloadSize : '');
+                ?>
+                <a href="download_file.php?id=<?= (int)$download['id'] ?>" class="btn-gold" aria-label="<?= htmlspecialchars($downloadLabel, ENT_QUOTES) ?>" style="padding:10px 18px;font-size:13px;white-space:nowrap;">Download</a>
               </div>
             </div>
           <?php endforeach; ?>

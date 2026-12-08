@@ -133,21 +133,21 @@ try {
     <div class="strategy-cards reveal d1">
       <div class="s-card c1">
         <div class="s-card-num">01 / ALLOCATION</div>
-        <div class="s-card-icon t">🔄</div>
+        <div class="s-card-icon t" aria-hidden="true">🔄</div>
         <h3>Multi-Asset<br>Allocation</h3>
         <p>Dynamically rotate between equity, debt, and gold based on quantitative macro signals — not hunches. Capital shifts to safety before markets punish those who wait.</p>
         <!--<div class="s-card-proof t">Drawdown 70% smaller vs pure equity</div>--!>
       </div>
       <div class="s-card c2">
         <div class="s-card-num">02 / EQUITY</div>
-        <div class="s-card-icon g">⚡</div>
+        <div class="s-card-icon g" aria-hidden="true">⚡</div>
         <h3>Factor-Based<br>Equity Exposure</h3>
         <p>Rotate between Value, Quality, and Momentum factors as market leadership shifts. Our signals identify the winning factor monthly — and tilt sharply toward it.</p>
         <!--<div class="s-card-proof g">66% monthly outperformance rate (backtest)</div>--!>
       </div>
       <div class="s-card c3">
         <div class="s-card-num">03 / PROTECTION</div>
-        <div class="s-card-icon gr">🛡️</div>
+        <div class="s-card-icon gr" aria-hidden="true">🛡️</div>
         <h3>Protective Hedge<br>Overlay</h3>
         <p>Adaptive NIFTY put options — fully funded, zero leverage. Activated at elevated valuations.</p>
         <!--<div class="s-card-proof gr">+127% put gain in Sep 2022 correction</div> -->
@@ -180,7 +180,7 @@ try {
         </div>
         <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;color:var(--ash);text-transform:uppercase;margin-bottom:16px;">filtered</div>
         <div style="width:32px;height:3px;background:var(--brand);margin-bottom:20px;"></div>
-        <h4 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Promoter behaviour</h4>
+        <h3 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Promoter behaviour</h3>
         <p style="font-family:var(--f-body);font-size:13px;color:var(--slate);margin:0 0 16px;line-height:1.6;">Assessing owner integrity and commitment through capital actions.</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
           <li style="font-family:var(--f-body);font-size:12px;color:var(--ash);display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--brand);flex-shrink:0;"></span>Pledge level</li>
@@ -197,7 +197,7 @@ try {
         </div>
         <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;color:var(--ash);text-transform:uppercase;margin-bottom:16px;">filtered</div>
         <div style="width:32px;height:3px;background:var(--green);margin-bottom:20px;"></div>
-        <h4 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Financial integrity</h4>
+        <h3 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Financial integrity</h3>
         <p style="font-family:var(--f-body);font-size:13px;color:var(--slate);margin:0 0 16px;line-height:1.6;">Validating balance sheet quality and earnings sustainability.</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
           <li style="font-family:var(--f-body);font-size:12px;color:var(--ash);display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;"></span>CFO / PAT quality</li>
@@ -214,7 +214,7 @@ try {
         </div>
         <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;color:var(--ash);text-transform:uppercase;margin-bottom:16px;">filtered</div>
         <div style="width:32px;height:3px;background:#F59E0B;margin-bottom:20px;"></div>
-        <h4 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Capital allocation</h4>
+        <h3 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">Capital allocation</h3>
         <p style="font-family:var(--f-body);font-size:13px;color:var(--slate);margin:0 0 16px;line-height:1.6;">Evaluating management's efficiency in deploying capital.</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
           <li style="font-family:var(--f-body);font-size:12px;color:var(--ash);display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#F59E0B;flex-shrink:0;"></span>Capex execution</li>
@@ -235,7 +235,7 @@ try {
           <span style="width:6px;height:6px;border-radius:50%;background:#A78BFA;"></span>
           <span style="font-family:var(--f-mono);font-size:9px;letter-spacing:1px;color:#A78BFA;text-transform:uppercase;">AI-powered</span>
         </div>
-        <h4 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">News &amp; qualitative signals</h4>
+        <h3 style="font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--white);margin:0 0 10px;">News &amp; qualitative signals</h3>
         <p style="font-family:var(--f-body);font-size:13px;color:var(--slate);margin:0 0 16px;line-height:1.6;">Real-time monitoring of corporate actions and management tone.</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
           <li style="font-family:var(--f-body);font-size:12px;color:var(--ash);display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#A78BFA;flex-shrink:0;"></span>SEBI actions</li>
@@ -383,46 +383,38 @@ try {
       return ['num' => $n, 'str' => ($n >= 0 ? '+' : '') . number_format($n, 2) . '%'];
     };
     ?>
-    <div class="reveal d3" style="margin-bottom:48px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <div style="min-width:780px;" role="table" aria-label="PlusWealth Fusion period returns compared with benchmark">
-      <!-- header row -->
-      <div style="display:grid;grid-template-columns:160px repeat(9,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-bottom:none;">
-        <div style="background:var(--panel);padding:10px 14px;font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);">Strategy</div>
-        <?php foreach ($periodLabels as $lbl): ?>
-        <div style="background:var(--panel);padding:10px 8px;font-family:var(--f-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);text-align:center;"><?= $lbl ?></div>
-        <?php endforeach; ?>
-      </div>
-      <!-- Fusion row -->
-      <div style="display:grid;grid-template-columns:160px repeat(9,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-bottom:none;">
-        <div style="background:var(--panel);padding:20px 14px;font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--white);font-weight:600;display:flex;align-items:center;">PlusWealth Fusion</div>
-        <?php foreach ($fields as $f):
-          $d = $fmtVal($fusionRow[$f] ?? '-');
-          $col = $d === null ? 'var(--ash)' : ($d['num'] >= 0 ? 'var(--green)' : 'var(--red)');
-          $bar = $d === null ? 'transparent' : ($d['num'] >= 0 ? 'var(--green)' : 'var(--red)');
-        ?>
-        <div style="background:var(--panel);padding:20px 8px 16px;position:relative;overflow:hidden;text-align:center;">
-          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:<?= $bar ?>"></div>
-          <div style="font-family:var(--f-display);font-size:22px;font-weight:600;color:<?= $col ?>;line-height:1;">
-            <?= $d ? htmlspecialchars($d['str'], ENT_QUOTES, 'UTF-8') : '<span style="color:var(--ash);font-size:16px;">—</span>' ?>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      <!-- Benchmark row -->
-      <div style="display:grid;grid-template-columns:160px repeat(9,1fr);gap:1px;background:var(--border);border:1px solid var(--border);">
-        <div style="background:var(--panel);padding:20px 14px;font-family:var(--f-body);font-size:13px;letter-spacing:0;color:var(--slate);font-weight:500;display:flex;align-items:center;">Benchmark*</div>
-        <?php foreach ($fields as $f):
-          $d = $fmtVal($benchRow[$f] ?? '-');
-          $col = $d === null ? 'var(--ash)' : ($d['num'] >= 0 ? 'var(--green)' : 'var(--red)');
-        ?>
-        <div style="background:var(--panel);padding:20px 8px 16px;text-align:center;">
-          <div style="font-family:var(--f-display);font-size:22px;font-weight:600;color:<?= $col ?>;line-height:1;">
-            <?= $d ? htmlspecialchars($d['str'], ENT_QUOTES, 'UTF-8') : '<span style="color:var(--ash);font-size:16px;">—</span>' ?>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      </div>
+    <div class="reveal d3 perf-scroll">
+      <table class="perf-table">
+        <caption>PlusWealth Fusion period returns compared with the benchmark</caption>
+        <thead>
+          <tr>
+            <th scope="col">Strategy</th>
+            <?php foreach ($periodLabels as $lbl): ?>
+            <th scope="col"><?= htmlspecialchars($lbl, ENT_QUOTES, 'UTF-8') ?></th>
+            <?php endforeach; ?>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">PlusWealth Fusion</th>
+            <?php foreach ($fields as $f):
+              $d = $fmtVal($fusionRow[$f] ?? '-');
+              $cls = $d === null ? 'perf-empty' : ($d['num'] >= 0 ? 'perf-up' : 'perf-down');
+            ?>
+            <td class="<?= $cls ?>"><?= $d ? htmlspecialchars($d['str'], ENT_QUOTES, 'UTF-8') : '—' ?></td>
+            <?php endforeach; ?>
+          </tr>
+          <tr class="perf-bench">
+            <th scope="row">Benchmark*</th>
+            <?php foreach ($fields as $f):
+              $d = $fmtVal($benchRow[$f] ?? '-');
+              $cls = $d === null ? 'perf-empty' : ($d['num'] >= 0 ? 'perf-up' : 'perf-down');
+            ?>
+            <td class="<?= $cls ?>"><?= $d ? htmlspecialchars($d['str'], ENT_QUOTES, 'UTF-8') : '—' ?></td>
+            <?php endforeach; ?>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="perf-note reveal d3" style="margin-top:10px;">
@@ -445,27 +437,27 @@ try {
     <div class="process-track">
       <div class="p-step reveal d1">
         <div class="p-circle">1</div>
-        <h4>Model Formation</h4>
+        <h3>Model Formation</h3>
         <p>Investment hypotheses derived from macro data, historical patterns, and economic frameworks</p>
       </div>
       <div class="p-step reveal d2">
         <div class="p-circle">2</div>
-        <h4>Validation & Testing</h4>
+        <h3>Validation & Testing</h3>
         <p>Backtesting, scenario analysis, and bias checks before any capital is deployed</p>
       </div>
       <div class="p-step reveal d3">
         <div class="p-circle">3</div>
-        <h4>Signal Generation</h4>
+        <h3>Signal Generation</h3>
         <p>Model outputs translated to buy/sell/rotate signals across asset classes and factors</p>
       </div>
       <div class="p-step reveal d4">
         <div class="p-circle">4</div>
-        <h4>Allocation & Execution</h4>
+        <h3>Allocation & Execution</h3>
         <p>Capital deployed against risk limits, portfolio constraints, and optimisation rules</p>
       </div>
       <div class="p-step reveal d5">
         <div class="p-circle">5</div>
-        <h4>Monitor & Rebalance</h4>
+        <h3>Monitor & Rebalance</h3>
         <p>Continuous position monitoring; disciplined rebalancing when thresholds are breached</p>
       </div>
     </div>

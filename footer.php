@@ -12,7 +12,7 @@
     </div>
 
     <div class="footer-col">
-      <h5>Company</h5>
+      <h2>Company</h2>
       <ul>
         <li><a href="about.php">About PlusWealth</a></li>
         <li><a href="compliance.php">Compliance and regulatory disclosures</a></li>
@@ -22,7 +22,7 @@
     <!-- Office Locations moved to Connect section -->
 
     <div class="footer-col">
-      <h5>Legal</h5>
+      <h2>Legal</h2>
       <ul>
         <li><a href="compliance.php">SEBI disclosures</a></li>
         <li><a href="compliance.php">Grievance redressal process</a></li>
@@ -283,12 +283,16 @@ document.addEventListener('click', (e) => {
   var form = document.getElementById('contact-form');
   if(!form) return;
 
+  var live = document.getElementById('contact-errors');
+  var fields = ['name', 'email', 'phone', 'captcha'];
+
   function showToast(message, ok){
     var toast = document.createElement('div');
     toast.className = 'site-toast';
-    toast.innerHTML = '<div class="site-toast-body">' + message + '</div>';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.textContent = message;
     document.body.appendChild(toast);
-    // basic styles
     Object.assign(toast.style, {
       position: 'fixed', left: '50%', top: '20px', transform: 'translateX(-50%)',
       background: ok ? 'rgba(34,197,94,0.10)' : 'rgba(248,113,113,0.08)',
@@ -300,24 +304,80 @@ document.addEventListener('click', (e) => {
     setTimeout(function(){ if(toast && toast.parentNode) toast.parentNode.removeChild(toast); }, 3400);
   }
 
+  function setFieldError(id, message){
+    var input = document.getElementById(id);
+    var slot = document.getElementById(id + '-error');
+    if (slot) slot.textContent = message || '';
+    if (!input) return;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function clearErrors(){
+    fields.forEach(function(id){ setFieldError(id, ''); });
+    if (live) live.textContent = '';
+  }
+
+  function showErrors(map){
+    var messages = [];
+    var first = null;
+    fields.forEach(function(id){
+      var message = map[id] || '';
+      setFieldError(id, message);
+      if (message) {
+        messages.push(message);
+        if (!first) first = document.getElementById(id);
+      }
+    });
+    if (live) live.textContent = messages.join(' ');
+    if (first) first.focus();
+  }
+
+  function clientErrors(){
+    var errors = {};
+    var name = (form.name.value || '').trim();
+    var email = (form.email.value || '').trim();
+    var phone = (form.phone.value || '').trim();
+    var captcha = (form.captcha.value || '').trim();
+    if (name.length < 2) errors.name = 'Enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = 'Enter email in the format: example@domain.com';
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      errors.phone = 'Enter a 10-digit phone number without spaces or special characters';
+    }
+    if (!captcha) errors.captcha = 'Answer the security question.';
+    return errors;
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var problems = clientErrors();
+    if (Object.keys(problems).length) {
+      showErrors(problems);
+      return;
+    }
+    clearErrors();
     var btn = form.querySelector('button[type="submit"]');
     if(btn) btn.disabled = true;
     var fd = new FormData(form);
     fetch(form.action, { method: 'POST', body: fd, credentials: 'same-origin' })
-      .then(function(res){ return res.json(); })
-      .then(function(json){
-        if(json && json.success){
+      .then(function(res){ return res.json().then(function(json){ return { ok: res.ok, json: json }; }); })
+      .then(function(result){
+        var json = result.json || {};
+        if(result.ok && json.success){
           showToast(json.message || 'Message sent — thank you.', true);
           form.reset();
+          clearErrors();
+        } else if (json.fields) {
+          showErrors(json.fields);
         } else {
-          showToast((json && json.message) || 'Failed to send message.', false);
+          if (live) live.textContent = json.message || 'Failed to send message.';
         }
       })
       .catch(function(err){
         console.error('Contact form error', err);
-        showToast('Network error — please try again.', false);
+        if (live) live.textContent = 'Network error — please try again.';
       })
       .finally(function(){ if(btn) btn.disabled = false; });
   });

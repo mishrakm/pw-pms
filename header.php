@@ -40,6 +40,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 </div>
 
 <!-- NAVIGATION -->
+<header>
 <nav id="nav" aria-label="Primary navigation">
   <a href="index.php" class="logo" aria-label="PlusWealth Home">
     <div class="logo-wrap">
@@ -47,8 +48,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
     </div>
   </a>
 
-  <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">&#9776;</button>
-
+  <div class="nav-tools">
   <div class="nav-right" id="primary-nav-links">
     <ul class="nav-links">
       <li class="dropdown">
@@ -70,6 +70,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
       <li><a href="team.php">Team</a></li>
       <li><a href="faq.php">FAQ</a></li>
     </ul>
+  </div>
 
     <a href="contact.php" class="nav-btn" aria-label="Connect with PlusWealth">
       Connect
@@ -77,8 +78,10 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
         <path d="M5 12h14M12 5l7 7-7 7"/>
       </svg>
     </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">&#9776;</button>
   </div>
 </nav>
+</header>
 
 <main id="main-content" tabindex="-1">
 
