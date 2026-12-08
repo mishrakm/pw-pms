@@ -1278,8 +1278,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
 .sitemap-list a { color: var(--brand-soft); font-size: 18px; }
 
 .chart-keyboard { margin-top: 18px; }
-#perf-chart-label { font-size: 14px; color: var(--white); margin-bottom: 10px; }
-#perf-chart-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+#perf-chart-label,
+#catalyst-chart-label { font-size: 14px; color: var(--white); margin-bottom: 10px; }
+#perf-chart-keys,
+#catalyst-chart-keys { display: flex; flex-wrap: wrap; gap: 8px; }
 .chart-key {
   font-family: var(--f-mono);
   font-size: 11px;
@@ -1290,4 +1292,5 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
   cursor: pointer;
 }
 .chart-key[aria-pressed="true"] { border-color: var(--brand-soft); color: var(--white); }
-#perf-chart-tip { min-height: 1.4em; margin-top: 12px; color: var(--white); font-size: 15px; }
+#perf-chart-tip,
+#catalyst-chart-tip { min-height: 1.4em; margin-top: 12px; color: var(--white); font-size: 15px; }

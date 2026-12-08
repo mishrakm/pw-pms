@@ -218,7 +218,12 @@ try {
     </div>
 
     <div class="reveal d3" style="margin-bottom:48px;">
-      <canvas id="catalystPerfChart" role="img" aria-label="Bar chart comparing PlusWealth Catalyst returns with benchmark returns across time periods" style="width:100%;max-height:360px;"></canvas>
+      <canvas id="catalystPerfChart" role="img" aria-label="Bar chart comparing PlusWealth Catalyst returns with benchmark returns across time periods. The period buttons below read the same values." style="width:100%;max-height:360px;"></canvas>
+      <div class="chart-keyboard">
+        <p id="catalyst-chart-label">Chart periods. Choose one to read the returns.</p>
+        <div id="catalyst-chart-keys" role="group" aria-labelledby="catalyst-chart-label"></div>
+        <p id="catalyst-chart-tip" aria-live="polite"></p>
+      </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <script>
@@ -237,7 +242,7 @@ try {
       ?>
       const chartEl = document.getElementById('catalystPerfChart');
       if (!chartEl || typeof Chart === 'undefined') return;
-      new Chart(chartEl.getContext('2d'), {
+      const chart = new Chart(chartEl.getContext('2d'), {
         type: 'bar',
         data: {
           labels: labels,
@@ -289,6 +294,41 @@ try {
             }
           }
         }
+      });
+
+      const keys = document.getElementById('catalyst-chart-keys');
+      const tip = document.getElementById('catalyst-chart-tip');
+
+      function chartFigure(value) {
+        if (value === null || Number.isNaN(value)) return 'no figure';
+        return (value >= 0 ? '+' : '') + Number(value).toFixed(2) + '%';
+      }
+
+      function showPeriod(index, button) {
+        const buttons = keys.querySelectorAll('button');
+        for (let n = 0; n < buttons.length; n++) {
+          buttons[n].setAttribute('aria-pressed', buttons[n] === button ? 'true' : 'false');
+        }
+        const active = [];
+        if (catalyst[index] !== null) active.push({ datasetIndex: 0, index: index });
+        if (bench[index] !== null) active.push({ datasetIndex: 1, index: index });
+        chart.setActiveElements(active);
+        const bar = chart.getDatasetMeta(0).data[index];
+        const point = bar ? { x: bar.x, y: bar.y } : { x: 0, y: 0 };
+        chart.tooltip.setActiveElements(active, point);
+        chart.update();
+        tip.textContent = labels[index] + '. PlusWealth Catalyst: ' + chartFigure(catalyst[index]) + '. Benchmark: ' + chartFigure(bench[index]) + '.';
+      }
+
+      labels.forEach(function (label, index) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chart-key';
+        button.textContent = label;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('focus', function () { showPeriod(index, button); });
+        button.addEventListener('click', function () { showPeriod(index, button); });
+        keys.appendChild(button);
       });
     })();
     </script>
