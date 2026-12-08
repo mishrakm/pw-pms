@@ -295,7 +295,12 @@ try {
 
     <!-- MONTHLY RETURNS CHART -->
     <div class="reveal d3" style="margin-bottom:48px;">
-      <canvas id="perfChart" role="img" aria-label="Bar chart comparing PlusWealth Fusion returns with benchmark returns across time periods" style="width:100%;max-height:360px;"></canvas>
+      <canvas id="perfChart" role="img" aria-label="Bar chart comparing PlusWealth Fusion returns with benchmark returns across time periods. The period buttons below read the same values." style="width:100%;max-height:360px;"></canvas>
+      <div class="chart-keyboard">
+        <p id="perf-chart-label">Chart periods. Choose one to read the returns.</p>
+        <div id="perf-chart-keys" role="group" aria-labelledby="perf-chart-label"></div>
+        <p id="perf-chart-tip" aria-live="polite"></p>
+      </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <script>
@@ -314,7 +319,7 @@ try {
         echo 'const bench   = [' . implode(',', $benchVals)  . "];\n";
       ?>
       const ctx = document.getElementById('perfChart').getContext('2d');
-      new Chart(ctx, {
+      const chart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: labels,
@@ -366,6 +371,41 @@ try {
             }
           }
         }
+      });
+
+      const keys = document.getElementById('perf-chart-keys');
+      const tip = document.getElementById('perf-chart-tip');
+
+      function chartFigure(value) {
+        if (value === null || Number.isNaN(value)) return 'no figure';
+        return (value >= 0 ? '+' : '') + Number(value).toFixed(2) + '%';
+      }
+
+      function showPeriod(index, button) {
+        const buttons = keys.querySelectorAll('button');
+        for (let n = 0; n < buttons.length; n++) {
+          buttons[n].setAttribute('aria-pressed', buttons[n] === button ? 'true' : 'false');
+        }
+        const active = [];
+        if (fusion[index] !== null) active.push({ datasetIndex: 0, index: index });
+        if (bench[index] !== null) active.push({ datasetIndex: 1, index: index });
+        chart.setActiveElements(active);
+        const bar = chart.getDatasetMeta(0).data[index];
+        const point = bar ? { x: bar.x, y: bar.y } : { x: 0, y: 0 };
+        chart.tooltip.setActiveElements(active, point);
+        chart.update();
+        tip.textContent = labels[index] + '. PlusWealth Fusion: ' + chartFigure(fusion[index]) + '. Benchmark: ' + chartFigure(bench[index]) + '.';
+      }
+
+      labels.forEach(function (label, index) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chart-key';
+        button.textContent = label;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('focus', function () { showPeriod(index, button); });
+        button.addEventListener('click', function () { showPeriod(index, button); });
+        keys.appendChild(button);
       });
     })();
     </script>

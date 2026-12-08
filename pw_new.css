@@ -1273,3 +1273,21 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
   .nav-tools { gap: 10px; }
   .contact-grid { grid-template-columns: 1fr; }
 }
+
+.sitemap-list { list-style: none; margin-top: 28px; display: grid; gap: 14px; max-width: 640px; }
+.sitemap-list a { color: var(--brand-soft); font-size: 18px; }
+
+.chart-keyboard { margin-top: 18px; }
+#perf-chart-label { font-size: 14px; color: var(--white); margin-bottom: 10px; }
+#perf-chart-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.chart-key {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid var(--border2);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.chart-key[aria-pressed="true"] { border-color: var(--brand-soft); color: var(--white); }
+#perf-chart-tip { min-height: 1.4em; margin-top: 12px; color: var(--white); font-size: 15px; }

@@ -16,6 +16,7 @@
       <ul>
         <li><a href="about.php">About PlusWealth</a></li>
         <li><a href="compliance.php">Compliance and regulatory disclosures</a></li>
+        <li><a href="sitemap.php">Sitemap</a></li>
       </ul>
     </div>
 
